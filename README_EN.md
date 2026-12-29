@@ -67,6 +67,24 @@ DEEPSEEK_MODEL="deepseek-chat"
 DEEPSEEK_API_KEY=""
 ```
 
+### Configure an OpenAI-compatible image channel
+
+Keep `DEFAULT_GENERATION_PROVIDER="openai"` for an OpenAI-compatible image endpoint. Saved admin settings take precedence over environment defaults. To use a different host, add an enabled channel in the admin settings with the model ID and key for that host.
+
+| Channel field | Example |
+| --- | --- |
+| Base URL | `https://images.example.com/v1` |
+| Model | `your-image-model` |
+| API key | `<server-side-key>` |
+| Priority | `1` |
+
+The server appends `/images/generations`. If the provider expects `https://images.example.com/v1/images/generations`, enter the base URL in the table. Pasting the full endpoint duplicates the path.
+
+- With saved channels, only enabled entries are tried, lowest priority number first. Each has its own model and key. Disabling every entry leaves no active channel.
+- Without saved channels, the official endpoint uses the saved image model and key, falling back to `OPENAI_IMAGE_MODEL` and `OPENAI_API_KEY`. Changing those variables alone does not switch hosts.
+
+Keep provider keys on the server. The browser should call this application, never the third-party model endpoint directly. Leave the experimental `chatgpt_web` option off for production.
+
 ## Local Development
 
 ```bash
